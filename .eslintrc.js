@@ -1,16 +1,13 @@
 module.exports = {
   ignorePatterns: [
     '.eslintrc.js',
-    'web/webpack.config.js',
-    'web/webpack.schemas.js',
-    'lib/rollup.config.js',
+    '**/vite.config.js',
     '**/dist/**/*.js',
     '.venv',
   ],
   env: {
     browser: true,
     es2021: true,
-    'jest/globals': true,
   },
   extends: ['eslint:recommended', 'prettier'],
   parserOptions: {
@@ -18,5 +15,5 @@ module.exports = {
     sourceType: 'module',
   },
   rules: {},
-  plugins: ['jest'],
+  globals: { vi: 'readonly', describe: 'readonly', test: 'readonly', it: 'readonly', expect: 'readonly', beforeEach: 'readonly', afterEach: 'readonly' },
 };

@@ -1,6 +1,6 @@
 # DataHarmonizer
 
-A standardized browser-based spreadsheet editor and validator that can be run offline and locally, which works off of [LinkML](https://linkml.io/) data specifications. This largely open source project, created by the Centre for Infectious Disease Genomics and One Health (CIDGOH) at Simon Fraser University, is now a collaboration with contributions from the National Microbiome Data Collaborative (NMDC), the LinkML development team, and others. Read the DataHarmonizer [manuscript](#manuscript) for more about the application's theory and design.  The software uses the Handsontable spreadsheet "datagrid" component which is free for research and non-profit use and which requires a commercial license agreement for commercial or governmental use see [Acknowledgment](#acknowledgment).
+A standardized browser-based spreadsheet editor and validator that can be run offline and locally, which works off of [LinkML](https://linkml.io/) data specifications. This largely open source project, created by the Centre for Infectious Disease Genomics and One Health (CIDGOH) at Simon Fraser University, is now a collaboration with contributions from the National Microbiome Data Collaborative (NMDC), the LinkML development team, and others. Read the DataHarmonizer [manuscript](#manuscript) for more about the application's theory and design.  The spreadsheet grid is DataHarmonizer's own open source component (`lib/grid`, React), so no commercial grid licence is needed for commercial or governmental use.
 
 Watch Rhiannon Cameron and Damion Dooley describe this application on [YouTube](https://www.youtube.com/watch?v=rdN2_Vhwb8E&t=38s&ab_channel=CANARIEInc.) at the Canadian Research Software Conference (CRSC2021).
 
@@ -129,7 +129,7 @@ Developing either the library components in `lib` or the interface in `web` can 
 yarn dev
 ```
 
-This will start a [webpack development server](https://webpack.js.org/configuration/dev-server/) running locally on `localhost:8080`. You can connect to `localhost:8080` by inputing it into your browser URL bar while `yarn dev` is running. Changes to either `lib` or `web` should be loaded automatically in your browser. This serves as interface for testing and debugging the core library components (in the lib directory) and that interface itself (the web directory).
+This will start a [Vite development server](https://vite.dev/guide/) running locally on `localhost:8080`. You can connect to `localhost:8080` by inputing it into your browser URL bar while `yarn dev` is running. Changes to either `lib` or `web` should be loaded automatically in your browser. This serves as interface for testing and debugging the core library components (in the lib directory) and that interface itself (the web directory).
 
 ## Publishing and Releasing
 
@@ -138,7 +138,19 @@ To bundle the canonical interface run:
 ```shell
 yarn build:web
 ```
-You can open `web/dist/index.html` in your browser to test the distributable bundle and verify it runs in "offline".
+You can open `web/dist/index.html` in your browser to test the distributable bundle and verify it runs in "offline". All of the application's JavaScript and CSS is inside that one `index.html`, so it opens straight from disk without a web server. Each schema is a separate small script in `web/dist/dist-schemas/`, loaded only when that template is chosen.
+
+To run the tests (Vitest):
+
+```shell
+yarn test
+```
+
+The grid also has a stand-alone demo page, built from `lib/grid` into one file at `grid-prototype/dist-single/index.html`:
+
+```shell
+yarn build:grid-demo
+```
 
 To bundle the library components into lib/dist for downstream clients to use via API instead of the canonical interface, run:
 
@@ -215,7 +227,7 @@ yarn dev
 
 You can then browse to <http://localhost:8080> to try out the template.
 
-- you can then build a stand alone set of JS files in `/web/dist/`
+- you can then build a stand alone `index.html` plus schema scripts in `/web/dist/`
 
 ```shell
 yarn build:web
@@ -241,7 +253,7 @@ For more information about the DataHarmonizer, it's templates, and how to use th
 
 ## Acknowledgment
 
-- [Handsontable](https://handsontable.com/) was used to build the grid.  DataHarmonizer is configured to reference the "[non-commercial-and-evaluation](https://handsontable.com/static/licenses/non-commercial/v5/handsontable-non-commercial-license.pdf)" handsontable license "for purposes not intended toward monetary compensation such as, but not limited to, teaching, academic research, evaluation, testing and experimentation"; if this application is used within government or commercial operations, contact [Handsontable](https://handsontable.com/contact/) about a pertinent licensing agreement.
+- The grid (`lib/grid`) is DataHarmonizer's own React component, written to take the settings, hooks and calls that DataHarmonizer used with [Handsontable](https://handsontable.com/), which earlier versions used under its non-commercial licence.
 - [SheetJS](https://sheetjs.com/) was used to open and save local files. The community edition was used under the [Apache 2.0](https://github.com/SheetJS/sheetjs/blob/master/LICENSE) license.
 
 ## License

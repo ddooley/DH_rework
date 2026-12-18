@@ -30,7 +30,8 @@ template.schema.prefixes.linkml.prefix_prefix == 'linkml'
 template.schema.default.prefixes.linkml.prefix_prefix == 'linkml'
 */
 
-describe('Template', () => {
+// Its tests are commented out; Vitest fails an empty suite, so it is skipped.
+describe.skip('Template', () => {
   // let proxy;
   // beforeEach(async () => {
   //   /* eslint-disable */
@@ -132,10 +133,12 @@ describe('findBestLocaleMatch function', () => {
   });
 });
 
-// Mocking the manifest data
-jest.mock('@/web/templates/manifest.json');
+// Mocking the manifest data: web/templates/manifest.json is no longer built,
+// and the tests that used it are commented out below.
+// vi.mock('@/web/templates/manifest.json');
 
-describe('Template utilities', () => {
+// Its tests are commented out; Vitest fails an empty suite, so it is skipped.
+describe.skip('Template utilities', () => {
   // Reset all mocks after each test
   // afterEach(() => {
   //   jest.clearAllMocks();
@@ -144,7 +147,7 @@ describe('Template utilities', () => {
   describe('accessTemplate', () => {
     /* eslint-disable */
     const overrides = {
-      fetchFileImpl: jest.fn(async function (filePath) {
+      fetchFileImpl: vi.fn(async function (filePath) {
         try {
           const response = Promise.resolve(require('../web/' + filePath));
           return response;

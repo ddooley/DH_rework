@@ -15,14 +15,13 @@ body {
 .data-harmonizer-grid .secondary-header-cell:hover {
   cursor: pointer;
 }
-.data-harmonizer-grid td.invalid-cell {
-  background-color: #ffcccb !important;
-}
+/* Validation: a required field left empty is light red; a value in the wrong
+   form, or not on the slot's menu, is a darker red. */
 .data-harmonizer-grid td.empty-invalid-cell {
-  background-color: #ff91a4 !important;
+  background-color: #ffdede !important;
 }
-.data-harmonizer-grid .htAutocompleteArrow {
-  color: gray;
+.data-harmonizer-grid td.invalid-cell {
+  background-color: #ffadb5 !important;
 }
 .data-harmonizer-grid th {
   text-align: left;
@@ -32,29 +31,6 @@ body {
 }
 .data-harmonizer-grid th.recommended {
   background-color: plum !important;
-}
-.data-harmonizer-grid th.overlayEdge {
-  border-right: medium solid gray;
-}
-.data-harmonizer-grid table.htCore > tbody > tr td:nth-child(2) {
-  border-right: medium solid gray;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.handsontable.listbox {
-  white-space: pre !important;
-}
-.handsontable.listbox td {
-  border-radius: 3px;
-  border: 1px solid silver;
-  background-color: #ddd;
-}
-.handsontable.listbox td:hover {
-  background-color: lightblue !important;
-}
-.handsontable.listbox td.current.highlight {
-  background-color: lightblue !important;
 }
 
 .add-rows-input {
