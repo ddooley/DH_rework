@@ -34,7 +34,10 @@ tab, one class.
   stand-in for DataHarmonizer's Validator, kept outside the grid. The grid
   gives it rows (`hot.rowsIn('shown' | 'all')`) and steps through its invalid
   cells with the same code as search (`hot.stepThrough(cells, dir, {scope})`,
-  where scope 'all' shows a hidden row before selecting it);
+  where scope 'all' shows a hidden row before selecting it). Both center the
+  cell they step to when it is off screen, and scroll smoothly with
+  `{smooth: true}`; `hot.scrollToCell(row, col, {align, smooth})` does the
+  same for any cell;
   `demo/validationTip.js` shows the selected cell's message below it, or
   above it when there is no room, using `hot.getCell()`,
   `hot.getActiveEditor().getBoxes()` and `hot.getViewportRect()`;
